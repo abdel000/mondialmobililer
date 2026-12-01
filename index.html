@@ -84,14 +84,61 @@ section.band{padding:clamp(48px,7vw,104px) 0}
 .price s{color:var(--mute);font-weight:400;margin-right:6px}
 .price.sale{color:var(--red)}
 @media (hover:none){.card .add{opacity:1;transform:none}}
-/* stadium blocks */
-.stad{display:grid;gap:0}
-.stad>div{background:var(--soft);border-radius:999px;min-height:180px;display:grid;place-items:center;text-align:center;padding:28px 12%;margin-top:-1px}
-.stad>div+div{margin-top:-24px}
-.stad b{display:block;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.stad span{color:var(--mute);font-size:15px}
-.stad>div:nth-child(2){background:var(--ink);color:#fff}.stad>div:nth-child(2) span{color:#cfc9c6}
-.stad>div:nth-child(3){background:var(--red);color:#fff}.stad>div:nth-child(3) span{color:#f1d6d7}
+/* services bento */
+.svc{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:20px}
+.svc .tile{position:relative;overflow:hidden;border-radius:28px;padding:clamp(26px,3vw,44px);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;isolation:isolate;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.svc .tile:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(38,36,36,.45)}
+.svc .t1{grid-row:1/3;background:var(--soft);color:var(--ink)}
+.svc .t2{background:var(--ink);color:#fff}
+.svc .t3{background:var(--red);color:#fff}
+.svc .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75}
+.svc .eyebrow i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid currentColor;border-color:rgba(255,255,255,.25)}
+.svc .t1 .eyebrow i{background:#fff;border-color:var(--line);color:var(--red)}
+.svc .eyebrow svg{width:18px;height:18px}
+.svc h3{font-size:clamp(26px,2.8vw,40px);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.svc p{margin:0;font-size:15.5px;max-width:38ch;opacity:.78}
+.svc .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-top:18px}
+.svc .go b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;transition:transform .35s}
+.svc .tile:hover .go b{transform:translateX(5px) rotate(-45deg)}
+/* tile 1: delivery route */
+.svc .route{position:relative;flex:1;min-height:150px;margin:6px 0}
+.svc .route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.svc .route .path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 7;opacity:.3;vector-effect:non-scaling-stroke}
+.svc .route .draw{fill:none;stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600}
+.svc.in .route .draw{animation:draw 2.4s .4s cubic-bezier(.6,0,.2,1) forwards}
+.svc .pin{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-size:13.5px;font-weight:600;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);opacity:0;transform:translateY(10px) scale(.94);transition:.6s cubic-bezier(.2,.8,.2,1)}
+.svc .pin i{width:22px;height:22px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.svc .pin.a{left:6%;top:80%;margin:0 0 0 -19px;translate:0 -50%}.svc .pin.b{right:6%;top:18%;margin:0 -19px 0 0;translate:0 -50%;flex-direction:row-reverse;padding:7px 8px 7px 14px}
+.svc.in .pin.a{opacity:1;transform:none;transition-delay:.3s}.svc.in .pin.b{opacity:1;transform:none;transition-delay:2.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.svc .pin i{position:relative}.svc .pin.b i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--red);opacity:0}
+.svc.in .pin.b i:after{animation:ping 2s 2.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.8}80%,100%{transform:scale(1.9);opacity:0}}
+/* tile 2: payment split */
+.svc .split3{display:flex;gap:10px;flex-wrap:wrap}
+.svc .split3 button{all:unset;cursor:pointer;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.svc .split3 button.on{background:#fff;color:var(--ink);border-color:#fff}
+.svc .split3 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.svc .bars{display:flex;gap:6px;height:8px;margin-top:16px}
+.svc .bars span{flex:1;border-radius:4px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.svc .bars span:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*60ms)}
+.svc .bars span.f:after{transform:scaleX(1)}
+.svc .t2 .glow{position:absolute;width:340px;height:340px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(closest-side,rgba(164,31,36,.55),transparent);z-index:-1;animation:float 9s ease-in-out infinite}
+/* tile 3: swatches */
+.svc .num{font-size:clamp(54px,6vw,84px);font-weight:600;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.svc .sw{display:flex;margin-top:4px}
+.svc .sw span{width:40px;height:40px;border-radius:50%;border:3px solid var(--red);margin-left:-12px;transform:translateY(16px) scale(.6);opacity:0;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .4s;transition-delay:calc(var(--i)*70ms)}
+.svc .sw span:first-child{margin-left:0}
+.svc.in .sw span{transform:none;opacity:1}
+.svc .t3:hover .sw span{transform:translateY(-4px)}
+.svc .t3 .glow{position:absolute;width:300px;height:300px;left:-100px;bottom:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);z-index:-1;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(-30px,24px) scale(1.08)}}
+.svc .row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:820px){.svc{grid-template-columns:1fr}.svc .t1{grid-row:auto}.svc .route{height:130px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.svc .route .draw{stroke-dashoffset:0;animation:none!important}.svc .pin,.svc .sw span{opacity:1;transform:none}.svc .truck{display:none}.svc .glow{animation:none}}
 /* universes */
 .uni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .uni a{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--soft);display:block}
@@ -333,11 +380,30 @@ function home(){
     <div class="sechead"><h2 class="big">Best-sellers</h2><div style="display:flex;gap:18px;align-items:center"><div class="arrows"><button data-sl="sh1" data-dir="-1" aria-label="Précédent">←</button><button data-sl="sh1" data-dir="1" aria-label="Suivant">→</button></div><a class="more" href="#boutique">Tout voir</a></div></div>
     <div class="shelf" id="sh1" tabindex="0">${best.map(card).join('')}</div>
   </div></section>
-  <section><div class="wrap"><div class="stad">
-    <div><div><b>Retrait gratuit<br>ou livraison à domicile</b><span>Récupérez votre commande en magasin sans frais.</span></div></div>
-    <div><div><b>Paiement en 3x, 4x ou 10x</b><span>Équipez-vous maintenant, payez en plusieurs fois.</span></div></div>
-    <div><div><b>Plus de 200 couleurs et matières</b><span>Nos canapés sont personnalisables.</span></div></div>
-  </div></div></section>
+  <section><div class="wrap">
+    <div class="sechead rv"><h2 class="big">Le confort,<br>sans compromis</h2><a class="more" href="#contact">Nous contacter</a></div>
+    <div class="svc">
+      <a class="tile t1 rv" href="#contact">
+        <div><span class="eyebrow"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i>Livraison &amp; retrait</span></div>
+        <div class="route" aria-hidden="true">
+          <svg viewBox="0 0 500 150" preserveAspectRatio="none"><path class="path" d="M30 120 C 140 120, 150 30, 260 40 S 420 20, 470 22"/><path class="draw" d="M30 120 C 140 120, 150 30, 260 40 S 420 20, 470 22"/></svg>
+          <span class="pin a"><i>1</i>Notre magasin</span><span class="pin b"><i>2</i>Chez vous</span>
+        </div>
+        <div><h3>Retrait gratuit<br>ou livraison à domicile</h3><p>Récupérez votre commande en magasin sans frais, ou faites-vous livrer directement chez vous.</p><span class="go">En savoir plus <b>→</b></span></div>
+      </a>
+      <div class="tile t2 rv" style="--d:.12s"><span class="glow"></span>
+        <span class="eyebrow"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></i>Paiement flexible</span>
+        <div><h3>Payez en <span id="nx">3</span>x, à votre rythme</h3><p>Équipez-vous maintenant, réglez en plusieurs fois.</p>
+          <div class="split3" role="group" aria-label="Nombre de mensualités"><button class="on" data-x="3">3x</button><button data-x="4">4x</button><button data-x="10">10x</button></div>
+          <div class="bars" aria-hidden="true">${Array.from({length:10},(_,i)=>`<span style="--i:${i}"></span>`).join('')}</div></div>
+      </div>
+      <a class="tile t3 rv" style="--d:.24s" href="#cat-${slug(CATS.S)}"><span class="glow"></span>
+        <span class="eyebrow"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/></svg></i>Sur mesure</span>
+        <div class="row"><div><div class="num">+<span data-count="200">0</span></div><h3 style="margin-top:6px">couleurs et matières</h3><p>Nos canapés sont personnalisables.</p></div>
+        <div class="sw" aria-hidden="true"><span style="--i:0;background:#e9e1d6"></span><span style="--i:1;background:#c8b8a3"></span><span style="--i:2;background:#8c7a66"></span><span style="--i:3;background:#4a4039"></span><span style="--i:4;background:#2b3a4a"></span><span style="--i:5;background:#5e7161"></span><span style="--i:6;background:#b9897a"></span><span style="--i:7;background:#d8c27a"></span><span style="--i:8;background:#f4f2f1"></span></div></div>
+      </a>
+    </div>
+  </div></section>
   <section class="band"><div class="wrap">
     <div class="sechead"><h2 class="big">Nos univers</h2><a class="more" href="#boutique">Tous les produits</a></div>
     <div class="uni">${['S','M','C','L','K','R','D'].map(c=>`<a href="#cat-${slug(CATS[c])}">${imgTag(CATIMG[c],CATS[c],c==='S')}<span class="lab">${CATS[c]} <small>${count(c)} produits</small></span></a>`).join('')}</div>
@@ -351,6 +417,7 @@ function home(){
     <div class="shelf" id="sh2" tabindex="0">${promos.map(card).join('')}</div>
   </div></section>`;
   document.title='Mondial Mobilier — Meubles & Mobilier';
+  liven();
 }
 function shop(){
   app.innerHTML=`<div class="wrap"><p class="crumb"><a href="#accueil">Accueil</a> / <span id="crumbc">Boutique</span></p>
@@ -439,6 +506,18 @@ function contact(){
   <div class="co"><form class="form" id="ctF"><label>Nom<input name="n" required></label><label>Téléphone<input name="t" type="tel" required></label><label class="full">E-mail<input name="e" type="email"></label><label class="full">Message<textarea name="m" required></textarea></label><button class="pill red" style="grid-column:1/-1">Envoyer</button></form>
   <aside class="sum"><b style="font-size:20px">Mondial Mobilier</b><ul class="perks" style="margin-top:14px"><li><span>Magasin</span><span>Retrait gratuit des commandes</span></li><li><span>Livraison</span><span>À domicile</span></li><li><span>Paiement</span><span>En 3x, 4x ou 10x</span></li></ul></aside></div></div>`;
   document.getElementById('ctF').onsubmit=e=>{e.preventDefault();if(!e.target.checkValidity()){e.target.reportValidity();return}e.target.reset();toast('Message reçu, nous vous répondons rapidement.')};
+}
+function liven(){
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  app.querySelectorAll('.sechead,.shelf,.uni,.split,.chips').forEach(el=>{if(!el.classList.contains('rv'))el.classList.add('rv')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+    if(t.classList.contains('svc')){const n=t.querySelector('[data-count]');if(n){const end=+n.dataset.count;if(RM){n.textContent=end}else{const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1600);n.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+      setX(3);if(!RM){let i=0;const xs=[3,4,10];t._iv=setInterval(()=>{if(!document.body.contains(t)||t._stop)return clearInterval(t._iv);i=(i+1)%3;setX(xs[i])},2800)}}
+  }),{threshold:.18,rootMargin:'0px 0px -40px 0px'});
+  app.querySelectorAll('.rv,.svc').forEach(el=>io.observe(el));
+  const svc=app.querySelector('.svc');if(!svc)return;
+  function setX(x){const nx=svc.querySelector('#nx');if(nx)nx.textContent=x;svc.querySelectorAll('.split3 button').forEach(b=>b.classList.toggle('on',+b.dataset.x===x));svc.querySelectorAll('.bars span').forEach((b,i)=>b.classList.toggle('f',i<x))}
+  svc.querySelectorAll('.split3 button').forEach(b=>b.addEventListener('click',()=>{svc._stop=true;setX(+b.dataset.x)}));
 }
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
