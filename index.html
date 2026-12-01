@@ -71,6 +71,7 @@ section.band{padding:clamp(48px,7vw,104px) 0}
 /* product card */
 .card{display:flex;flex-direction:column;position:relative}
 .card .ph{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.noimg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--soft);color:#cfc8c5;fill:#cfc8c5;stroke:#cfc8c5}.noimg small{color:var(--mute);font-size:13px}.line .noimg{position:relative;width:80px;height:80px;border-radius:10px}.sum .line .noimg{width:56px;height:56px}.line .noimg small{display:none}.line .noimg svg{width:24px}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .card:hover .ph img{transform:scale(1.04)}
 .card .badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;border-radius:999px;font-size:13px;font-weight:600;padding:4px 12px}
@@ -241,7 +242,7 @@ const RATE=10.80; /* 1 EUR = 10,80 MAD (taux du 01/12/2026) */
 const cv=x=>x?Math.round(x*RATE):0;
 const CATS={S:'Salon',M:'Salle à manger',C:'Chambre',L:'Literie',K:'Cuisine',R:'Rangements',D:'Décoration & bain',B:'Bureau'};
 const ORDER=['S','M','C','L','K','R','D','B'];
-const CATIMG={S:'milk-vito-30.jpg',M:'Gemini_Generated_Image_j2zbtoj2zbtoj2zb1-scaled.jpg',C:'Screenshot-2025-07-30-at-09-25-44-EURODESIGN.png',L:'Gemini_Generated_Image_ebobuvebobuvebob.jpg',K:'Gemini_Generated_Image_358klp358klp358k-scaled.png',R:'Gemini_Generated_Image_lhze85lhze85lhze.png',D:'0002068_spiegel-erosion-o-80-cm.jpeg',B:'5055.jpg'};
+const CATIMG={S:'Martes-2F-OT-Poso-100.png',M:'GEORGETOWN-eetkamerHOWARD.jpg',C:'Screenshot-2025-07-30-at-09-25-44-EURODESIGN.png',L:'Screenshot-2025-08-05-at-17-43-49-EURODESIGN.png',K:'Kuchnia-SIENA-1-1.png',R:'meuble-vestiaire-tamarisk.jpg',D:'0002068_spiegel-erosion-o-80-cm.jpeg',B:'5055.jpg'};
 const raw=JSON.parse(document.getElementById('data').textContent);
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const used={};
@@ -249,9 +250,12 @@ const P=raw.map((r,i)=>{let s='p-'+slug(r[0]).slice(0,60);if(used[s])s+='-'+(++u
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('fr-FR')+'\u00a0'+CUR;
+const BLOCK=new Set(['milk-vito-30.jpg','portus-poso-2.jpg','mars-scaled.jpg','94cc7f75-e543-4653-b28d-d618dd8e8208.jpg','531611042_1169811648514974_6792296094138180608_n.jpg']);
+const blocked=f=>!f||f.startsWith('Gemini_Generated_Image')||BLOCK.has(f);
 const full=f=>IMG+f;
 const thumb=f=>IMG+f.replace(/-scaled(?=\.\w+$)/,'').replace(/\.(\w+)$/,'-600x600.$1');
-const imgTag=(f,alt,big)=>`<img src="${esc(big?full(f):thumb(f))}" data-full="${esc(full(f))}" alt="${esc(alt)}" loading="lazy" onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}else{this.style.opacity=0}">`;
+const PH=`<span class="noimg"><svg viewBox="0 0 64 80" width="46" aria-hidden="true"><rect x="18" y="2" width="28" height="8" rx="3"/><path d="M16 14h32c3 0 5 2 5 5v20c0 3-2 5-5 5H16c-3 0-5-2-5-5V19c0-3 2-5 5-5z"/><rect x="8" y="46" width="48" height="7" rx="3.5"/><rect x="30" y="53" width="4" height="14"/><path d="M32 66 10 74M32 66l22 8M32 66v10" stroke-width="3" stroke-linecap="round" fill="none"/></svg><small>Photo bientôt disponible</small></span>`;
+const imgTag=(f,alt,big)=>blocked(f)?PH:`<img src="${esc(big?full(f):thumb(f))}" data-full="${esc(full(f))}" alt="${esc(alt)}" loading="lazy" onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}else{this.style.opacity=0}">`;
 const priceHTML=p=>{
   if(!p.p)return '<span class="price">Prix sur demande</span>';
   if(p.max&&p.max>p.p)return `<span class="price">${p.reg?'<s>'+fmt(p.reg)+'</s>':''}Dès ${fmt(p.p)}</span>`;
@@ -312,11 +316,13 @@ const app=document.getElementById('app');
 const state={c:'',sub:'',q:'',sort:'pop',n:24,promo:false};
 const pick=names=>names.map(n=>P.find(p=>p.n===n)).filter(Boolean);
 function home(){
-  const best=pick(['Canapé Milk gros côtelé','Salle à manger complète Liéven','Canapé Milka mini','Cabriolet en Velours Gros Côtelé','Salle à manger Cristof avec 4 chaises','canapé convertible Ewela','Canapé Argeles','Chaise Fabia','Canapé Ilia tilia 3','Matelas STOCKHOLM','Canapé panoramique MOCCA','Canapé Yvette']);
-  const promos=P.filter(onSale);
-  const news=pick(['Composez votre cuisine Arona','Canapé d’angle Sandra raven','Canapé Lounaro Vert','Table ronde allongeable Alaska']);
+  const clean=p=>!blocked(p.img);
+  const bestRaw=pick(['Canapé Milk gros côtelé','Salle à manger complète Liéven','Canapé Milka mini','Cabriolet en Velours Gros Côtelé','Salle à manger Cristof avec 4 chaises','canapé convertible Ewela','Canapé Argeles','Chaise Fabia','Canapé Ilia tilia 3','Matelas STOCKHOLM','Canapé panoramique MOCCA','Canapé Yvette']);
+  const best=[...bestRaw.filter(clean),...ORDER.flatMap(c=>P.filter(p=>p.c===c&&clean(p)&&!bestRaw.includes(p)).slice(0,2))].slice(0,12);
+  const promos=[...P.filter(p=>onSale(p)&&clean(p)),...P.filter(p=>onSale(p)&&!clean(p))];
+  const news=pick(['Canapé d’angle Sandra raven','Composez votre cuisine Siena noir','canapé convertible Ewela','Table extensible ronde céramique sur verre trempé']);
   app.innerHTML=`
-  <section class="hero">${imgTag('Gemini_Generated_Image_pulewcpulewcpule.jpg','Salon avec canapé d’angle Lounaro',true)}
+  <section class="hero">${imgTag('sandra-raven-221.png','Salon avec canapé d’angle Sandra',true)}
     <div class="in"><h1>Des meubles pensés pour durer.</h1><p>Canapés, salles à manger, chambres et literie sélectionnés pour leur confort, leur style et leur prix juste.</p>
     <div class="cta"><a class="pill red" href="#boutique">Acheter maintenant</a><a class="pill ghost" href="#promos">Voir les promos</a></div></div>
   </section>
@@ -338,7 +344,7 @@ function home(){
   </div></section>
   <section><div class="wrap">
     <div class="sechead"><h2 class="big">Nouveautés</h2><a class="more" href="#boutique">Tout voir</a></div>
-    <div class="split">${news.slice(0,2).map(card).join('')}<a class="bigimg" href="#cat-salle-a-manger">${imgTag('Gemini_Generated_Image_at6dmcat6dmcat6d.jpg','Salle à manger Cristof',true)}<span class="cap"><b>Salle à manger :<br>recevoir avec style</b><span>${count('M')} modèles à découvrir →</span></span></a>${news.slice(2,4).map(card).join('')}</div>
+    <div class="split">${news.slice(0,2).map(card).join('')}<a class="bigimg" href="#cat-salle-a-manger">${imgTag('Salle-a-manger-Olivier-Decor-Col-Dullaert-01.jpg','Salle à manger Oliveur',true)}<span class="cap"><b>Salle à manger :<br>recevoir avec style</b><span>${count('M')} modèles à découvrir →</span></span></a>${news.slice(2,4).map(card).join('')}</div>
   </div></section>
   <section class="band" id="promos-home"><div class="wrap">
     <div class="sechead"><h2 class="big">Promotions</h2><div style="display:flex;gap:18px;align-items:center"><div class="arrows"><button data-sl="sh2" data-dir="-1" aria-label="Précédent">←</button><button data-sl="sh2" data-dir="1" aria-label="Suivant">→</button></div><a class="more" href="#promos">Tout voir</a></div></div>
@@ -370,6 +376,7 @@ function renderShop(){
   if(state.sub)L=L.filter(p=>p.sub===state.sub);
   if(state.q.trim()){const w=norm(state.q).split(/\s+/).filter(Boolean);L=L.filter(p=>{const h=norm(p.n+' '+p.sub+' '+CATS[p.c]);return w.every(x=>h.includes(x))})}
   const s=state.sort;
+  if(s==='pop')L=[...L].sort((a,b)=>blocked(a.img)-blocked(b.img));
   if(s==='asc')L=[...L].sort((a,b)=>(a.p||1e9)-(b.p||1e9));
   if(s==='desc')L=[...L].sort((a,b)=>b.p-a.p);
   if(s==='az')L=[...L].sort((a,b)=>a.n.localeCompare(b.n,'fr'));
