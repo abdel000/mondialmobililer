@@ -261,19 +261,23 @@ footer ul a:hover{color:var(--ink)}
 
 /* mobile UX */
 .tbtn .bag{display:none}
+.hero .kick{display:none}
 @media (max-width:600px){
+.hero .kick{display:inline-flex}
 .strip{font-size:12.5px;padding:7px 12px;line-height:1.35}
 .tbtn .bag{display:block}
 .tbtn{gap:2px;padding:10px 6px}
 .tbtn .count{min-width:20px;height:20px;font-size:11.5px;margin-left:-8px;margin-top:-14px;background:var(--red)}
-.hero{display:block;min-height:0;margin:8px 12px 0;border-radius:0;background:transparent;overflow:visible}
+.hero{display:flex;align-items:flex-end;min-height:0;padding-top:min(72vw,330px);margin:8px 10px 0;border-radius:24px;background:#1d1b1b}
+.hero img{height:auto;aspect-ratio:1;bottom:auto;object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
 .hero:after{display:none}
-.hero img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;border-radius:20px;object-position:66% 50%}
-.hero .in{padding:24px 4px 8px;max-width:none}
-.hero h1{font-size:34px;line-height:1.05;margin-bottom:14px;color:var(--ink)}
-.hero p{font-size:16.5px;color:#3d3937;margin-bottom:22px}
+.hero .in{padding:0 22px 24px;max-width:none;color:#fff}
+.hero .kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,9vw,40px);line-height:1.03;margin-bottom:12px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p{font-size:16px;line-height:1.5;color:rgba(255,255,255,.9);margin-bottom:20px}
 .hero .cta{flex-direction:column;gap:10px}
 .hero .cta .pill{width:100%;min-height:52px;font-size:16px}
+.hero .cta .pill.ghost{color:#fff;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
 .sechead{margin-bottom:18px;align-items:center}
 h2.big{font-size:30px}
 .arrows{display:none}
@@ -432,8 +436,8 @@ function home(){
   const ICON={B:'<path d="M3 9h18M5 9v10M19 9v10M13 9v5h6"/>',S:'<path d="M8 3h8v8H8zM6 11h12v3H6zM12 14v4M7 21l5-3 5 3"/>',M:'<path d="M3 8h18v3H3zM6 11v9M18 11v9M9 4h6v4H9z"/>',X:'<path d="M5 3h14v18H5zM12 3v18M9 11v2M15 11v2"/>'};
   app.innerHTML=`
   <section class="hero">
-    <img src="assets/hero.jpg" alt="Bureau de direction dans un espace de travail moderne" fetchpriority="high">
-    <div class="in"><h1>Le mobilier de bureau, du poste de travail à la direction.</h1><p>Bureaux, fauteuils, tables de réunion, comptoirs d’accueil et rangements : tout pour équiper vos espaces professionnels, livré et monté.</p>
+    <picture><source media="(max-width:600px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Bureau de direction dans un espace de travail moderne" fetchpriority="high"></picture>
+    <div class="in"><span class="kick">Livraison &amp; montage</span><h1>Le mobilier de bureau, du poste de travail à la direction.</h1><p>Bureaux, fauteuils, tables de réunion, comptoirs d’accueil et rangements : tout pour équiper vos espaces professionnels, livré et monté.</p>
     <div class="cta"><a class="pill red" href="#boutique">Voir le catalogue</a><a class="pill ghost" href="#contact">Demander un devis</a></div></div>
   </section>
   <section class="band"><div class="wrap">
